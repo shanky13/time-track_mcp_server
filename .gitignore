@@ -1,0 +1,23 @@
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Ignore generated databases, but retain the two sample databases.
+*.db
+!timetrack.db
+!practice/timetrack2.db
