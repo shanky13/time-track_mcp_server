@@ -3,23 +3,24 @@ TimeTrack's persistence layer -- SQLite, shared by the website and the MCP
 server, exactly like RecipeBox's was. One real, professional use case this
 time: logging billable hours against projects, and summarizing them.
 """
-import sqlite3
+# import sqlite3
+# from pathlib import Path
+
+
 import os
+import sqlite3
 from pathlib import Path
+# DB_PATH = Path(__file__).parent / "timetrack.db"
 
-APP_DIR = Path(__file__).resolve().parent
-configured_db_path = os.environ.get("TIMETRACK_DB_PATH")
-DB_PATH = (
-    Path(configured_db_path).expanduser()
-    if configured_db_path
-    else Path("tmp/timetrack.db")
+
+DB_PATH = Path(
+    os.environ.get(
+        "TIMETRACK_DB_PATH",
+        "/tmp/timetrack.db"
+    )
 )
-if not DB_PATH.is_absolute():
-    DB_PATH = APP_DIR / DB_PATH
-
 
 def get_connection():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
