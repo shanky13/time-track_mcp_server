@@ -15,6 +15,16 @@ AI assistant, and both see the exact same data.
 8. Connect Claude Desktop (see below)
 9. Deploy to Prefect Horizon for a public URL (see below)
 
+## Database storage
+
+By default, SQLite is stored at `tmp/timetrack.db` beside `database.py`; the
+directory is created automatically. For deployment, set `TIMETRACK_DB_PATH`
+to a writable path on persistent storage, for example
+`/path/to/persistent-storage/timetrack.db`. Relative overrides are resolved
+from the project directory. A container's local filesystem may be temporary,
+so use the deployment provider's persistent volume if logged data must survive
+restarts.
+
 ## What's inside
 
 | Primitive | Name | What it does |
